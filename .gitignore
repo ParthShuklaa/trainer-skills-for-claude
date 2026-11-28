@@ -9,9 +9,11 @@ dist/
 .venv/
 venv/
 env/
-.env
 .pytest_cache/
 .mypy_cache/
+
+# Local API configuration
+.env
 
 # Jupyter
 .ipynb_checkpoints/

@@ -1,0 +1,100 @@
+AI MARKETING CAMPAIGN ASSISTANT
+Demo setup for Windows and Linux
+
+Before you start
+----------------
+- Install Python 3.12, the recommended version for this demo.
+- Have a web browser and an internet connection. A managed lab needs access
+  to its Python package index and https://openrouter.ai.
+- For live campaign generation, have an assigned OpenRouter key and enough
+  credits or spending allowance for the configured model. The automated
+  tests and prompt-only demo work without a key.
+- Open a terminal in the folder containing live_app.py and requirements.txt.
+
+1. Set up Python packages
+-------------------------
+Windows Command Prompt
+
+    py -3.12 --version
+    py -3.12 -m venv .venv
+    .venv\Scripts\activate.bat
+    python -m pip install -r requirements.txt
+
+In VS Code on Windows, select Command Prompt as your terminal profile before
+using these commands. If the py launcher is unavailable but python --version
+reports Python 3.12, use python -m venv .venv to create the environment.
+
+Linux or a Linux-based Nuvepro lab
+
+    python3 --version
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+
+If the lab's default interpreter is older and python3.12 is installed,
+substitute python3.12 for python3 in the first two commands.
+
+A version check prints the interpreter version. Creating .venv is usually
+silent. Activation typically adds (.venv) to the terminal prompt. The
+installation command installs Streamlit for the browser UI, the OpenAI SDK
+for OpenRouter requests, and python-dotenv for loading local configuration.
+
+2. Configure live OpenRouter access
+-----------------------------------
+If you already have a .env file, edit it in place. Otherwise, copy the
+template using one of these commands.
+
+    Windows Command Prompt   copy /-Y .env.example .env
+    Linux                    cp -i .env.example .env
+
+Open .env in a text editor. Keep these settings and replace the key
+placeholder privately with your assigned OpenRouter key.
+
+    OPENAI_API_KEY=YOUR_ASSIGNED_API_KEY
+    OPENAI_BASE_URL=https://openrouter.ai/api/v1
+    OPENAI_MODEL=openai/gpt-4o-mini
+
+Use the exact filename .env, beside live_app.py and api_demo.py. Share
+.env.example with participants. Keep your populated .env out of shared
+archives, screenshots, and version control.
+
+3. Verify and run the demo
+-------------------------
+Run these commands from the project folder with .venv active.
+
+    python -m pip check
+    python -m unittest -v test_solution
+    python -m streamlit run live_app.py
+
+pip check should report "No broken requirements found." The unittest command
+runs the validation and mocked OpenRouter tests without spending credits.
+Streamlit prints a browser URL, usually http://localhost:8501. In a remote
+lab, open the lab's browser preview or forward the displayed port.
+
+Enter Trail shoes, Weekend hikers, and 1200, then click Generate Campaign.
+Expand View generated prompt to inspect the instructions. The campaign and
+token counts depend on the live response. Press Ctrl+C in the terminal to
+stop Streamlit.
+
+Optional terminal demos
+
+    python solution.py     Builds and prints the prompt locally.
+    python api_demo.py     Sends a live request through OpenRouter.
+
+Troubleshooting
+---------------
+- Module missing: activate .venv and reinstall from requirements.txt.
+- Linux venv or ensurepip missing: ask the lab administrator for an
+  interpreter with venv support.
+- Missing key or HTTP 401: verify the .env filename and key status. Existing
+  environment variables take precedence over .env values.
+- HTTP 402: check OpenRouter credits and the key's spending limit.
+- HTTP 429: wait before retrying.
+- Timeout or connection error: check lab or proxy access to openrouter.ai.
+- Port 8501 in use: run python -m streamlit run live_app.py --server.port 8502.
+
+Files to share
+--------------
+Include this guide, requirements.txt, .env.example, .gitignore, solution.py,
+api_demo.py, live_app.py, and test_solution.py. Each participant creates their
+own .venv and .env.
