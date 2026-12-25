@@ -1,0 +1,11 @@
+learner_id,role,replied,used,use_case,hours_saved_per_week,blocker,quote,quote_ok
+L01,Backend developer,yes,yes,Writing unit tests for an orders API,3,,I write the test names and Copilot fills in the rest.,yes
+L02,Backend developer,yes,partly,Explaining old stored procedures,1,no time,,no
+L03,Frontend developer,yes,yes,Turning designs into first-draft React components,4,,It gets me to a first version quickly.,no
+L04,Frontend developer,yes,no,,0,no licence,,no
+L05,QA engineer,yes,yes,Drafting test data and edge cases,2,,I think about edge cases earlier now.,yes
+L06,QA engineer,no,,,,,,
+L07,Tech lead,yes,partly,First pass on pull request reviews,,unclear policy,,no
+L08,Backend developer,no,,,,,,
+L09,Backend developer,yes,no,,0,no licence,,no
+L10,Tech lead,no,,,,,,
