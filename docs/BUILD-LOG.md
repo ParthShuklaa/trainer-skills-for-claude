@@ -12,3 +12,11 @@
 **Time taken:** about 1 hour (scaffold at 16:50, first commit at 17:52), plus the verification and fixes.
 
 **Lesson:** a pinned version is only safe if it installs on the target Python. Check that wheels exist for that version, and test in a clean environment, because a failed `%pip install` falls back silently to whatever pandas is already installed.
+
+## 2026-12-25: 30-day check-in skill
+
+**Shipped:** the `training-30-day-check-in` skill with a reply-summary script, fictional sample replies and a sample note and report.
+
+**Test result:** 5 unit tests pass, and the numbers in the sample report match the script output. Not yet tested: loading the skill in a new Claude Code session (section 3 of the ship guide).
+
+**Lesson:** let a script do the counting. The report needs the response rate next to every result, because people who did not reply may not be using the skills.
